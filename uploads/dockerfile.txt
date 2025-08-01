@@ -1,0 +1,10 @@
+FROM php:8.2-apache
+
+# Enable file uploads
+RUN docker-php-ext-install mysqli
+
+# Copy all files to web root
+COPY . /var/www/html/
+
+# Allow uploads folder to be writable
+RUN chmod -R 777 /var/www/html/uploads
